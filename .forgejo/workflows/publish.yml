@@ -14,9 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build every package and push to the forge Arch registry
         env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACTOR: ${{ github.actor }}
-          OWNER: delisec
+          TOKEN: ${{ secrets.FORGE_PACKAGES_TOKEN }}
+          ACTOR: ${{ vars.FORGE_PACKAGES_USER }}
+          OWNER: DELISEC
           GROUP: delifer
         run: |
           set -eu
