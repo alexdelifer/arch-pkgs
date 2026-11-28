@@ -2,7 +2,7 @@ name: publish
 on:
   workflow_dispatch:
   push:
-    branches: [main, deli-187-forge-registry] # TEMP: test run, remove before merge
+    branches: [main]
     paths: ['delifer-*/**', '.forgejo/workflows/publish.yml']
 jobs:
   build:
