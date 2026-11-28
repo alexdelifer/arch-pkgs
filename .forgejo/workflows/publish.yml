@@ -1,5 +1,6 @@
 name: publish
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['delifer-*/**']
@@ -26,6 +27,11 @@ jobs:
           done
           for f in delifer-*/*.pkg.tar.*; do
             echo "Publishing $f"
-            curl -fsS --user "$ACTOR:$TOKEN" --upload-file "$f" \
-              "https://forge.delifer.io/api/packages/$OWNER/arch/$GROUP"
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --user "$ACTOR:$TOKEN" --upload-file "$f" \
+              "https://forge.delifer.io/api/packages/$OWNER/arch/$GROUP")
+            case "$code" in
+              2*) echo "  uploaded" ;;
+              409) echo "  version already published, skipping" ;;
+              *) echo "  upload failed: HTTP $code"; exit 1 ;;
+            esac
           done
