@@ -25,6 +25,8 @@ jobs:
           for d in delifer-*/; do
             (cd "$d" && su builder -c 'makepkg -cdf --noconfirm')
           done
+          # only the default branch publishes (versions are immutable); other refs just build
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo 'not main: build only'; exit 0; }
           for f in delifer-*/*.pkg.tar.*; do
             echo "Publishing $f"
             code=$(curl -sS -o /dev/null -w '%{http_code}' --user "$ACTOR:$TOKEN" --upload-file "$f" \

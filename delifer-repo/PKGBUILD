@@ -1,14 +1,14 @@
 # Maintainer: Alex Delifer <alex@delifer.ca>
 pkgname=delifer-repo
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Pacman repo delifer systems"
 arch=('any')
 url="https://github.com/alexdelifer/arch-pkgs"
 install=delifer-repo.install
 license=('MIT')
 depends=()
-md5sums=('383ebc4d0ea0b936318e523ef2929354')
+md5sums=('741b8e0ac6adfab379be4171fc182680')
 
 source=('delifer.pacman')
 
