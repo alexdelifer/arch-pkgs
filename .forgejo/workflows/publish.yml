@@ -1,0 +1,31 @@
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ['delifer-*/**']
+jobs:
+  build:
+    runs-on: docker
+    container: archlinux:base-devel
+    steps:
+      - name: Install tooling
+        run: pacman -Syu --noconfirm git nodejs curl
+      - uses: actions/checkout@v4
+      - name: Build every package and push to the forge Arch registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+          OWNER: delisec
+          GROUP: delifer
+        run: |
+          set -eu
+          useradd -m builder
+          chown -R builder .
+          for d in delifer-*/; do
+            (cd "$d" && su builder -c 'makepkg -cdf --noconfirm')
+          done
+          for f in delifer-*/*.pkg.tar.*; do
+            echo "Publishing $f"
+            curl -fsS --user "$ACTOR:$TOKEN" --upload-file "$f" \
+              "https://forge.delifer.io/api/packages/$OWNER/arch/$GROUP"
+          done
